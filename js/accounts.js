@@ -3,7 +3,7 @@
 function renderAccounts() {
   const el = document.getElementById('sec-accounts');
 
-  const assets      = FOS.accounts.filter(a => ['everyday','savings','offset'].includes(a.type));
+  const assets      = FOS.accounts.filter(a => ['everyday','savings','offset','investment'].includes(a.type));
   const liabilities = FOS.accounts.filter(a => ['credit','loan','bnpl-account'].includes(a.type));
   const totalAssets = assets.reduce((s, a) => s + Number(a.balance || 0), 0);
   const totalLiab   = liabilities.reduce((s, a) => s + Math.abs(Number(a.balance || 0)), 0);
@@ -92,12 +92,14 @@ function accountCard(a) {
 
   const typeLabels = {
     everyday: 'Everyday', savings: 'Savings', credit: 'Credit Card',
-    loan: 'Loan', offset: 'Offset', 'bnpl-account': a.bnplProvider || 'BNPL',
+    loan: 'Loan', offset: 'Offset', investment: 'Investment / Shares',
+    'bnpl-account': a.bnplProvider || 'BNPL',
   };
 
   const typeColors = {
     everyday: '#3b82f6', savings: '#10b981', credit: '#ef4444',
-    loan: '#f97316', offset: '#8b5cf6', 'bnpl-account': '#f43f5e',
+    loan: '#f97316', offset: '#8b5cf6', investment: '#06b6d4',
+    'bnpl-account': '#f43f5e',
   };
 
   const color = typeColors[a.type] || '#64748b';
@@ -169,6 +171,12 @@ function accountCard(a) {
   // ── Savings body ─────────────────────────────────────────────────
   } else if (a.type === 'savings') {
     if (a.interestRate) body = `<div class="text-muted text-sm" style="margin-top:6px">Earns ${a.interestRate}% p.a.</div>`;
+
+  // ── Investment body ───────────────────────────────────────────────
+  } else if (a.type === 'investment') {
+    body = `<div class="text-muted text-sm" style="margin-top:6px">
+      Portfolio value — update manually as your holdings change.
+    </div>`;
   }
 
   return `<div class="card account-card" style="border-top:3px solid ${color}">
@@ -292,7 +300,7 @@ document.getElementById('account-type').addEventListener('change', function() {
     document.getElementById('credit-limit-group').classList.remove('hidden');
     document.getElementById('interest-rate-group').classList.remove('hidden');
   }
-  if (type === 'savings') {
+  if (['savings','investment'].includes(type)) {
     document.getElementById('interest-rate-group').classList.remove('hidden');
   }
   if (type === 'credit') {

@@ -12,7 +12,7 @@ function renderDashboard() {
                   + FOS.bnpl.reduce((s, b) => s + Number(b.remaining || 0), 0);
 
   const totalAssets = FOS.accounts
-    .filter(a => ['everyday','savings','offset'].includes(a.type))
+    .filter(a => ['everyday','savings','offset','investment'].includes(a.type))
     .reduce((s, a) => s + Number(a.balance || 0), 0);
   const totalLiab = FOS.accounts
     .filter(a => ['credit','loan','bnpl-account'].includes(a.type))
