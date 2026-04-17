@@ -67,7 +67,23 @@ function renderSuggestions() {
     }
   }
 
-  // 5. Upcoming bills
+  // 5. Credit card statement date warnings
+  FOS.accounts.filter(a => a.type === 'credit' && a.statementDate && a.creditLimit).forEach(card => {
+    const limit    = Number(card.creditLimit);
+    const bal      = Math.abs(Number(card.balance || 0));
+    const target   = Number(card.targetUtil) || 20;
+    const toPay    = Math.max(0, bal - limit * (target / 100));
+    const daysLeft = daysUntilDayOfMonth(Number(card.statementDate) - 1);
+    if (daysLeft <= 7 && toPay > 0) {
+      suggestions.push({ type: daysLeft <= 2 ? 'danger' : 'warn', icon: '📋', title: `${escHtml(card.name)} — statement in ${daysLeft} day${daysLeft !== 1 ? 's' : ''}`, text: `Pay ${formatCurrency(toPay)} before the ${ordinal(Number(card.statementDate) - 1)} to keep utilisation at or below ${target}% when your statement generates. This protects your credit score.` });
+    }
+    const util = limit > 0 ? (bal / limit) * 100 : 0;
+    if (util > 30 && daysLeft > 7) {
+      suggestions.push({ type: 'info', icon: '📋', title: `${escHtml(card.name)} — utilisation at ${util.toFixed(0)}%`, text: `Your target is ${target}%. You have ${daysLeft} days before your ${ordinal(Number(card.statementDate))} statement date. Pay down ${formatCurrency(toPay)} before then to improve your credit score.` });
+    }
+  });
+
+  // 5b. Upcoming bills
   const today = todayStr();
   const in7 = new Date(); in7.setDate(in7.getDate() + 7);
   const in7str = in7.toISOString().split('T')[0];

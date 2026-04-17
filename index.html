@@ -105,11 +105,27 @@
             <option value="credit">Credit Card</option>
             <option value="loan">Loan</option>
             <option value="offset">Offset Account</option>
+            <option value="bnpl-account">BNPL Account (Afterpay, Klarna, StepPay…)</option>
+          </select>
+        </div>
+        <!-- BNPL provider — shown for bnpl-account -->
+        <div class="form-group hidden" id="bnpl-provider-group">
+          <label for="account-bnpl-provider">BNPL Provider</label>
+          <select id="account-bnpl-provider">
+            <option value="">Select provider...</option>
+            <option value="Afterpay">Afterpay</option>
+            <option value="Klarna">Klarna</option>
+            <option value="StepPay (CommBank)">StepPay (CommBank)</option>
+            <option value="Zip">Zip</option>
+            <option value="Humm">Humm</option>
+            <option value="Latitude Pay">Latitude Pay</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="account-balance">Current Balance ($)</label>
+          <label for="account-balance" id="account-balance-label">Current Balance ($)</label>
           <input type="number" id="account-balance" step="0.01" placeholder="0.00" required>
+          <span class="text-muted text-sm hidden" id="balance-hint-credit">Enter the amount you currently owe on this card.</span>
+          <span class="text-muted text-sm hidden" id="balance-hint-bnpl">Enter the total amount currently owed across this provider.</span>
         </div>
         <div class="form-group hidden" id="credit-limit-group">
           <label for="account-credit-limit">Credit Limit ($)</label>
@@ -117,7 +133,23 @@
         </div>
         <div class="form-group hidden" id="interest-rate-group">
           <label for="account-interest-rate">Interest Rate (% p.a.)</label>
-          <input type="number" id="account-interest-rate" step="0.01" min="0" placeholder="0.00">
+          <input type="number" id="account-interest-rate" step="0.01" min="0" placeholder="e.g. 20.99">
+        </div>
+        <!-- Credit card specific fields -->
+        <div class="form-group hidden" id="statement-date-group">
+          <label for="account-statement-date">Statement Date (day of month)</label>
+          <input type="number" id="account-statement-date" min="1" max="31" placeholder="e.g. 24">
+          <span class="text-muted text-sm">The day your statement is generated each month.</span>
+        </div>
+        <div class="form-group hidden" id="interest-free-group">
+          <label for="account-interest-free">Interest-Free Period (days)</label>
+          <input type="number" id="account-interest-free" min="0" max="90" placeholder="55" value="55">
+          <span class="text-muted text-sm">Pay the full balance within this period to avoid interest.</span>
+        </div>
+        <div class="form-group hidden" id="target-util-group">
+          <label for="account-target-util">Credit Score Target Utilisation (%)</label>
+          <input type="number" id="account-target-util" min="1" max="100" placeholder="20" value="20">
+          <span class="text-muted text-sm">Aim to owe less than this % of your limit before each statement for a healthier credit score.</span>
         </div>
       </form>
     </div>
@@ -347,8 +379,8 @@
             <label for="bnpl-provider">Provider</label>
             <select id="bnpl-provider" required>
               <option value="">Select...</option>
-              <option>Afterpay</option><option>Klarna</option><option>Latitude Pay</option>
-              <option>Zip</option><option>Humm</option>
+              <option>Afterpay</option><option>Klarna</option><option>StepPay (CommBank)</option>
+              <option>Latitude Pay</option><option>Zip</option><option>Humm</option>
             </select>
           </div>
           <div class="form-group">

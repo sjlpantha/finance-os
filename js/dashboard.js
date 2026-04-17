@@ -15,7 +15,7 @@ function renderDashboard() {
     .filter(a => ['everyday','savings','offset'].includes(a.type))
     .reduce((s, a) => s + Number(a.balance || 0), 0);
   const totalLiab = FOS.accounts
-    .filter(a => ['credit','loan'].includes(a.type))
+    .filter(a => ['credit','loan','bnpl-account'].includes(a.type))
     .reduce((s, a) => s + Math.abs(Number(a.balance || 0)), 0);
   const netWorth = totalAssets - totalLiab;
 

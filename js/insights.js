@@ -26,7 +26,8 @@ function renderInsights() {
 
   // Health score
   const totalDebt = FOS.debts.reduce((s, d) => s + Number(d.balance || 0), 0)
-                  + FOS.bnpl.reduce((s, b) => s + Number(b.remaining || 0), 0);
+                  + FOS.bnpl.reduce((s, b) => s + Number(b.remaining || 0), 0)
+                  + FOS.accounts.filter(a => ['credit','loan','bnpl-account'].includes(a.type)).reduce((s, a) => s + Math.abs(Number(a.balance || 0)), 0);
   const debtToIncome = income > 0 ? totalDebt / income : 0;
   const healthScore = computeHealthScore(savings, debtToIncome, expenses, income);
 

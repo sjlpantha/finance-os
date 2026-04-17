@@ -1,11 +1,12 @@
 // bnpl.js — Buy Now Pay Later
 
 const BNPL_COLORS = {
-  'Afterpay':    '#b2f5ea',
-  'Klarna':      '#ffb3c6',
-  'Latitude Pay':'#a3d8f4',
-  'Zip':         '#c3b1e1',
-  'Humm':        '#ffd6a5',
+  'Afterpay':           '#10b981',
+  'Klarna':             '#ec4899',
+  'StepPay (CommBank)': '#ffbf00',
+  'Latitude Pay':       '#3b82f6',
+  'Zip':                '#8b5cf6',
+  'Humm':               '#f97316',
 };
 
 function renderBNPL() {
