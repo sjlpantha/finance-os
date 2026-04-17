@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e293b">
+  <title>FinanceOS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- ── Sidebar ── -->
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo"><span class="logo-mark">$</span><span class="logo-text">FinanceOS</span></div>
+      <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Close menu">&#10005;</button>
+    </div>
+    <ul class="nav-list">
+      <li><a href="#" class="nav-item" data-section="dashboard"><span class="nav-icon">&#127968;</span><span class="nav-label">Dashboard</span></a></li>
+      <li><a href="#" class="nav-item" data-section="accounts"><span class="nav-icon">&#127974;</span><span class="nav-label">Accounts</span></a></li>
+      <li><a href="#" class="nav-item" data-section="transactions"><span class="nav-icon">&#128196;</span><span class="nav-label">Transactions</span></a></li>
+      <li><a href="#" class="nav-item" data-section="bills"><span class="nav-icon">&#128197;</span><span class="nav-label">Bills</span></a></li>
+      <li><a href="#" class="nav-item" data-section="debt"><span class="nav-icon">&#128179;</span><span class="nav-label">Debt Manager</span></a></li>
+      <li><a href="#" class="nav-item" data-section="bnpl"><span class="nav-icon">&#128717;</span><span class="nav-label">BNPL</span></a></li>
+      <li><a href="#" class="nav-item" data-section="insights"><span class="nav-icon">&#128202;</span><span class="nav-label">Insights</span></a></li>
+      <li><a href="#" class="nav-item" data-section="suggestions"><span class="nav-icon">&#128161;</span><span class="nav-label">Suggestions</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Main ── -->
+  <div id="main">
+    <header id="topbar">
+      <button id="sidebar-toggle" class="icon-btn" aria-label="Menu">&#9776;</button>
+      <h1 id="page-title">Dashboard</h1>
+      <div id="period-selector">
+        <button class="period-btn" data-period="week">Week</button>
+        <button class="period-btn active" data-period="month">Month</button>
+        <button class="period-btn" data-period="year">Year</button>
+      </div>
+    </header>
+    <div id="content">
+      <section id="sec-dashboard"    class="section active"></section>
+      <section id="sec-accounts"     class="section"></section>
+      <section id="sec-transactions" class="section"></section>
+      <section id="sec-bills"        class="section"></section>
+      <section id="sec-debt"         class="section"></section>
+      <section id="sec-bnpl"         class="section"></section>
+      <section id="sec-insights"     class="section"></section>
+      <section id="sec-suggestions"  class="section"></section>
+    </div>
+  </div>
+</div>
+
+<!-- ── Modal Overlay ── -->
+<div id="modal-overlay" class="hidden">
+
+  <!-- Account Modal -->
+  <div id="modal-account" class="modal hidden">
+    <div class="modal-header">
+      <h2 id="modal-account-title">Add Account</h2>
+      <button class="modal-close icon-btn">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-account" onsubmit="return false">
+        <input type="hidden" id="account-id">
+        <div class="form-group">
+          <label for="account-bank">Bank</label>
+          <select id="account-bank" required>
+            <option value="">Select bank...</option>
+            <option value="Commonwealth Bank">Commonwealth Bank (CommBank)</option>
+            <option value="Westpac">Westpac</option>
+            <option value="ANZ">ANZ</option>
+            <option value="NAB">NAB</option>
+            <option value="Macquarie">Macquarie</option>
+            <option value="ING">ING</option>
+            <option value="Bendigo Bank">Bendigo Bank</option>
+            <option value="Bank of Queensland">Bank of Queensland</option>
+            <option value="Suncorp">Suncorp</option>
+            <option value="HSBC Australia">HSBC Australia</option>
+            <option value="St.George">St.George</option>
+            <option value="BankSA">BankSA</option>
+            <option value="Bank of Melbourne">Bank of Melbourne</option>
+            <option value="uBank">uBank</option>
+            <option value="86 400">86 400</option>
+            <option value="Up Bank">Up Bank</option>
+            <option value="Revolut">Revolut</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group hidden" id="bank-other-group">
+          <label for="account-bank-other">Bank Name</label>
+          <input type="text" id="account-bank-other" placeholder="Enter bank name">
+        </div>
+        <div class="form-group">
+          <label for="account-name">Account Name</label>
+          <input type="text" id="account-name" placeholder="e.g. Everyday Account" required>
+        </div>
+        <div class="form-group">
+          <label for="account-type">Account Type</label>
+          <select id="account-type" required>
+            <option value="">Select type...</option>
+            <option value="everyday">Everyday / Transaction</option>
+            <option value="savings">Savings Account</option>
+            <option value="credit">Credit Card</option>
+            <option value="loan">Loan</option>
+            <option value="offset">Offset Account</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="account-balance">Current Balance ($)</label>
+          <input type="number" id="account-balance" step="0.01" placeholder="0.00" required>
+        </div>
+        <div class="form-group hidden" id="credit-limit-group">
+          <label for="account-credit-limit">Credit Limit ($)</label>
+          <input type="number" id="account-credit-limit" step="0.01" min="0" placeholder="0.00">
+        </div>
+        <div class="form-group hidden" id="interest-rate-group">
+          <label for="account-interest-rate">Interest Rate (% p.a.)</label>
+          <input type="number" id="account-interest-rate" step="0.01" min="0" placeholder="0.00">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-account">Save Account</button>
+    </div>
+  </div>
+
+  <!-- Transaction Modal -->
+  <div id="modal-transaction" class="modal hidden">
+    <div class="modal-header">
+      <h2 id="modal-transaction-title">Add Transaction</h2>
+      <button class="modal-close icon-btn">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-transaction" onsubmit="return false">
+        <input type="hidden" id="transaction-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="transaction-date">Date</label>
+            <input type="date" id="transaction-date" required>
+          </div>
+          <div class="form-group">
+            <label for="transaction-type">Type</label>
+            <select id="transaction-type" required>
+              <option value="">Select...</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+              <option value="transfer">Transfer</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="transaction-description">Description</label>
+          <input type="text" id="transaction-description" placeholder="e.g. Woolworths" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="transaction-amount">Amount ($)</label>
+            <input type="number" id="transaction-amount" step="0.01" min="0" placeholder="0.00" required>
+          </div>
+          <div class="form-group">
+            <label for="transaction-category">Category</label>
+            <select id="transaction-category" required>
+              <option value="">Select...</option>
+              <option>Groceries</option><option>Dining</option><option>Transport</option>
+              <option>Utilities</option><option>Subscriptions</option><option>Insurance</option>
+              <option>Health</option><option>Shopping</option><option>Entertainment</option>
+              <option>Education</option><option>Travel</option><option>Personal Care</option>
+              <option>BNPL</option><option>Salary</option><option>Investment</option>
+              <option>Rent/Mortgage</option><option>Transfer</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="transaction-account">Account</label>
+          <select id="transaction-account" required>
+            <option value="">Select account...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="transaction-note">Note (optional)</label>
+          <input type="text" id="transaction-note" placeholder="Optional note">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-transaction">Save Transaction</button>
+    </div>
+  </div>
+
+  <!-- Bill Modal -->
+  <div id="modal-bill" class="modal hidden">
+    <div class="modal-header">
+      <h2 id="modal-bill-title">Add Bill</h2>
+      <button class="modal-close icon-btn">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-bill" onsubmit="return false">
+        <input type="hidden" id="bill-id">
+        <div class="form-group">
+          <label for="bill-name">Bill Name</label>
+          <input type="text" id="bill-name" placeholder="e.g. Electricity" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bill-amount">Amount ($)</label>
+            <input type="number" id="bill-amount" step="0.01" min="0" placeholder="0.00" required>
+          </div>
+          <div class="form-group">
+            <label for="bill-frequency">Frequency</label>
+            <select id="bill-frequency" required>
+              <option value="">Select...</option>
+              <option value="weekly">Weekly</option>
+              <option value="fortnightly">Fortnightly</option>
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Quarterly</option>
+              <option value="yearly">Yearly</option>
+              <option value="one-off">One-off</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bill-due-date">Next Due Date</label>
+            <input type="date" id="bill-due-date" required>
+          </div>
+          <div class="form-group">
+            <label for="bill-category">Category</label>
+            <select id="bill-category" required>
+              <option value="">Select...</option>
+              <option>Rent/Mortgage</option><option>Utilities</option><option>Insurance</option>
+              <option>Subscriptions</option><option>Phone</option><option>Internet</option>
+              <option>Health</option><option>Education</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-bill">Save Bill</button>
+    </div>
+  </div>
+
+  <!-- Debt Modal -->
+  <div id="modal-debt" class="modal hidden">
+    <div class="modal-header">
+      <h2 id="modal-debt-title">Add Debt</h2>
+      <button class="modal-close icon-btn">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-debt" onsubmit="return false">
+        <input type="hidden" id="debt-id">
+        <div class="form-group">
+          <label for="debt-name">Debt Name</label>
+          <input type="text" id="debt-name" placeholder="e.g. CommBank Credit Card" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="debt-type">Type</label>
+            <select id="debt-type" required>
+              <option value="">Select...</option>
+              <option value="credit-card">Credit Card</option>
+              <option value="personal-loan">Personal Loan</option>
+              <option value="car-loan">Car Loan</option>
+              <option value="mortgage">Mortgage</option>
+              <option value="hecs">HECS / HELP</option>
+              <option value="bnpl">BNPL</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="debt-interest-rate">Interest Rate (% p.a.)</label>
+            <input type="number" id="debt-interest-rate" step="0.01" min="0" placeholder="0.00">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="debt-balance">Current Balance ($)</label>
+            <input type="number" id="debt-balance" step="0.01" min="0" placeholder="0.00" required>
+          </div>
+          <div class="form-group">
+            <label for="debt-min-payment">Min. Monthly Payment ($)</label>
+            <input type="number" id="debt-min-payment" step="0.01" min="0" placeholder="0.00">
+          </div>
+        </div>
+        <div class="form-group hidden" id="debt-credit-limit-group">
+          <label for="debt-credit-limit">Credit Limit ($)</label>
+          <input type="number" id="debt-credit-limit" step="0.01" min="0" placeholder="0.00">
+        </div>
+        <div class="form-group">
+          <label for="debt-next-payment">Next Payment Due Date</label>
+          <input type="date" id="debt-next-payment">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-debt">Save Debt</button>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="modal-payment" class="modal hidden">
+    <div class="modal-header">
+      <h2>Record Payment</h2>
+      <button class="modal-close icon-btn">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-payment" onsubmit="return false">
+        <input type="hidden" id="payment-debt-id">
+        <p id="payment-debt-name" class="text-muted mb-4"></p>
+        <div class="form-group">
+          <label for="payment-date">Payment Date</label>
+          <input type="date" id="payment-date" required>
+        </div>
+        <div class="form-group">
+          <label for="payment-amount">Amount ($)</label>
+          <input type="number" id="payment-amount" step="0.01" min="0.01" placeholder="0.00" required>
+        </div>
+        <div class="form-group">
+          <label for="payment-note">Note (optional)</label>
+          <input type="text" id="payment-note" placeholder="Optional note">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-payment">Record Payment</button>
+    </div>
+  </div>
+
+  <!-- BNPL Modal -->
+  <div id="modal-bnpl" class="modal hidden">
+    <div class="modal-header">
+      <h2 id="modal-bnpl-title">Add BNPL Purchase</h2>
+      <button class="modal-close icon-btn">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-bnpl" onsubmit="return false">
+        <input type="hidden" id="bnpl-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bnpl-provider">Provider</label>
+            <select id="bnpl-provider" required>
+              <option value="">Select...</option>
+              <option>Afterpay</option><option>Klarna</option><option>Latitude Pay</option>
+              <option>Zip</option><option>Humm</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bnpl-original">Total Amount ($)</label>
+            <input type="number" id="bnpl-original" step="0.01" min="0" placeholder="0.00" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bnpl-description">What did you buy?</label>
+          <input type="text" id="bnpl-description" placeholder="e.g. Nike Air Max" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bnpl-remaining">Remaining Balance ($)</label>
+            <input type="number" id="bnpl-remaining" step="0.01" min="0" placeholder="0.00" required>
+          </div>
+          <div class="form-group">
+            <label for="bnpl-next-amount">Next Payment ($)</label>
+            <input type="number" id="bnpl-next-amount" step="0.01" min="0" placeholder="0.00" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bnpl-next-date">Next Payment Due</label>
+          <input type="date" id="bnpl-next-date" required>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-bnpl">Save</button>
+    </div>
+  </div>
+
+  <!-- CSV Import Modal -->
+  <div id="modal-csv" class="modal modal-lg hidden">
+    <div class="modal-header">
+      <h2>Import CSV Transactions</h2>
+      <button class="modal-close icon-btn">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div id="csv-step-upload">
+        <div class="form-group">
+          <label for="csv-account">Import to Account</label>
+          <select id="csv-account" required>
+            <option value="">Select account...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="csv-bank">Bank Format</label>
+          <select id="csv-bank">
+            <option value="auto">Auto-detect</option>
+            <option value="commbank">Commonwealth Bank</option>
+            <option value="westpac">Westpac</option>
+          </select>
+        </div>
+        <div class="drop-zone" id="csv-drop-zone">
+          <div class="drop-zone-content">
+            <div style="font-size:2rem">&#128196;</div>
+            <p>Drop your CSV file here or <strong>click to browse</strong></p>
+            <p class="text-muted text-sm">Supports CommBank and Westpac exports</p>
+          </div>
+          <input type="file" id="csv-file" accept=".csv" style="display:none">
+        </div>
+      </div>
+      <div id="csv-step-preview" style="display:none">
+        <p id="csv-preview-info" class="text-muted mb-4"></p>
+        <div id="csv-preview-wrap" style="overflow:auto;max-height:380px"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost modal-cancel">Cancel</button>
+      <button class="btn btn-ghost hidden" id="btn-csv-select-all">Select All</button>
+      <button class="btn btn-primary hidden" id="btn-csv-confirm">Import Selected</button>
+    </div>
+  </div>
+
+</div><!-- /modal-overlay -->
+
+<!-- ── Toasts ── -->
+<div id="toast-container"></div>
+
+<!-- ── Scripts ── -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/accounts.js"></script>
+<script src="js/transactions.js"></script>
+<script src="js/bills.js"></script>
+<script src="js/debt.js"></script>
+<script src="js/bnpl.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/insights.js"></script>
+<script src="js/suggestions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

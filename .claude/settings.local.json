@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:\\\\Users\\\\Tubag\\\\OneDrive\\\\Desktop\\\\FinanceOS\")",
+      "Bash(git --version)",
+      "Bash(npm --version)",
+      "Bash(winget --version)",
+      "Bash(npm install:*)"
+    ]
+  }
+}
